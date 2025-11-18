@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Project } from "@/types/project";
 import { useState } from "react";
 
@@ -9,11 +9,26 @@ interface ProjectsIndexProps {
 export const ProjectsIndex = ({ projects }: ProjectsIndexProps) => {
   return (
     <div className="px-6 mb-24">
-      <div className="max-w-6xl mx-auto space-y-6">
-        {projects.map((project, index) => (
-          <ProjectIndexItem key={project.id} project={project} index={index} />
-        ))}
-      </div>
+      <motion.div layout className="max-w-6xl mx-auto space-y-6">
+        <AnimatePresence mode="popLayout">
+          {projects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              layout
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ 
+                duration: 0.3,
+                delay: index * 0.03,
+                layout: { duration: 0.3 }
+              }}
+            >
+              <ProjectIndexItem project={project} index={0} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 };
