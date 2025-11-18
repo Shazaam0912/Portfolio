@@ -47,16 +47,17 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+        pill: {
+          DEFAULT: "hsl(var(--pill-bg))",
         },
+      },
+      fontSize: {
+        'hero': 'clamp(4rem, 10vw, 14rem)',
+      },
+      boxShadow: {
+        'card-sm': 'var(--card-shadow-sm)',
+        'card-hover': 'var(--card-shadow-hover)',
+        'pill': '0 1px 2px 0 hsl(var(--pill-shadow)), inset 0 1px 0 0 hsl(0 0% 100% / 0.05)',
       },
       borderRadius: {
         lg: "var(--radius)",
