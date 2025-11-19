@@ -44,7 +44,7 @@ export const ControlsBar = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className="flex items-center justify-between mb-12 px-6"
+      className="flex items-center justify-between mb-12 px-6 bg-white"
     >
       {/* Left: Count + View Toggle */}
       <div className="flex items-center gap-3">

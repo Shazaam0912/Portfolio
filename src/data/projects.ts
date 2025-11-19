@@ -6,7 +6,7 @@ export const projects: Project[] = [
     title: "Bolulu Hasan Usta",
     subtitle: "Brand Identity & Outdoor Campaign",
     tags: ["Branding", "Campaign"],
-    thumbnail: "/projects/billboard.jpg",
+    thumbnails: ["/projects/billboard.jpg", "/projects/billboard.jpg", "/projects/billboard.jpg", "/projects/billboard.jpg"],
     alt: "Bolulu Hasan Usta billboard campaign with yellow branding",
     year: 2024,
     type: "Branding"
@@ -16,7 +16,7 @@ export const projects: Project[] = [
     title: "Community Health Initiative",
     subtitle: "Environmental Design & Wayfinding",
     tags: ["Spatial", "Typography"],
-    thumbnail: "/projects/integration.jpg",
+    thumbnails: ["/projects/integration.jpg", "/projects/integration.jpg", "/projects/integration.jpg", "/projects/integration.jpg"],
     alt: "Dark corridor with yellow typography on walls",
     year: 2024,
     type: "Spatial Design"
@@ -26,7 +26,7 @@ export const projects: Project[] = [
     title: "Öğrenebi",
     subtitle: "Educational Platform Branding",
     tags: ["Digital", "Branding"],
-    thumbnail: "/projects/ogrenebi.jpg",
+    thumbnails: ["/projects/ogrenebi.jpg", "/projects/ogrenebi.jpg", "/projects/ogrenebi.jpg", "/projects/ogrenebi.jpg"],
     alt: "Green branding materials for Öğrenebi education platform",
     year: 2023,
     type: "Digital"
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     title: "Smart Packaging Initiative",
     subtitle: "Sustainable Future Campaign",
     tags: ["Campaign", "Photography"],
-    thumbnail: "/projects/packaging.jpg",
+    thumbnails: ["/projects/packaging.jpg", "/projects/packaging.jpg", "/projects/packaging.jpg", "/projects/packaging.jpg"],
     alt: "Billboard showing sustainable packaging with urban skyline",
     year: 2024,
     type: "Campaign"
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "The Life Store",
     subtitle: "Retail Brand Experience",
     tags: ["Branding", "Retail"],
-    thumbnail: "/projects/tennis.jpg",
+    thumbnails: ["/projects/tennis.jpg", "/projects/tennis.jpg", "/projects/tennis.jpg", "/projects/tennis.jpg"],
     alt: "Blue tennis court branding with yellow accents",
     year: 2023,
     type: "Brand Experience"
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     title: "Un Posto Italiano",
     subtitle: "Restaurant Brand Identity",
     tags: ["Food", "Branding"],
-    thumbnail: "/projects/pizza.jpg",
+    thumbnails: ["/projects/pizza.jpg", "/projects/pizza.jpg", "/projects/pizza.jpg", "/projects/pizza.jpg"],
     alt: "Chef holding large pizza at Un Posto Italiano",
     year: 2024,
     type: "Food & Beverage"
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     title: "Urban Mobility",
     subtitle: "Transport Infrastructure Design",
     tags: ["Urban", "Design"],
-    thumbnail: "/projects/mobility.jpg",
+    thumbnails: ["/projects/mobility.jpg", "/projects/mobility.jpg", "/projects/mobility.jpg", "/projects/mobility.jpg"],
     alt: "Modern urban mobility solution",
     year: 2023,
     type: "Infrastructure"
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     title: "Tech Summit 2024",
     subtitle: "Event Identity & Collateral",
     tags: ["Event", "Print"],
-    thumbnail: "/projects/tech-summit.jpg",
+    thumbnails: ["/projects/tech-summit.jpg", "/projects/tech-summit.jpg", "/projects/tech-summit.jpg", "/projects/tech-summit.jpg"],
     alt: "Tech summit event branding materials",
     year: 2024,
     type: "Event Design"
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     title: "Verde Cosmetics",
     subtitle: "Natural Beauty Brand",
     tags: ["Beauty", "Packaging"],
-    thumbnail: "/projects/cosmetics.jpg",
+    thumbnails: ["/projects/cosmetics.jpg", "/projects/cosmetics.jpg", "/projects/cosmetics.jpg", "/projects/cosmetics.jpg"],
     alt: "Natural cosmetics packaging design",
     year: 2023,
     type: "Product Design"
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     title: "Studio Workspace",
     subtitle: "Interior Design & Branding",
     tags: ["Interior", "Spatial"],
-    thumbnail: "/projects/workspace.jpg",
+    thumbnails: ["/projects/workspace.jpg", "/projects/workspace.jpg", "/projects/workspace.jpg", "/projects/workspace.jpg"],
     alt: "Modern studio workspace interior",
     year: 2024,
     type: "Interior Design"
@@ -106,7 +106,7 @@ export const projects: Project[] = [
     title: "Digital Museum",
     subtitle: "Interactive Exhibition Design",
     tags: ["Digital", "Exhibition"],
-    thumbnail: "/projects/museum.jpg",
+    thumbnails: ["/projects/museum.jpg", "/projects/museum.jpg", "/projects/museum.jpg", "/projects/museum.jpg"],
     alt: "Digital museum interactive installation",
     year: 2023,
     type: "Exhibition"
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     title: "Artisan Coffee Co.",
     subtitle: "Brand Identity & Packaging",
     tags: ["Food", "Packaging"],
-    thumbnail: "/projects/coffee.jpg",
+    thumbnails: ["/projects/coffee.jpg", "/projects/coffee.jpg", "/projects/coffee.jpg", "/projects/coffee.jpg"],
     alt: "Artisan coffee brand packaging",
     year: 2024,
     type: "Food & Beverage"
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     title: "Green Energy",
     subtitle: "Corporate Identity",
     tags: ["Corporate", "Branding"],
-    thumbnail: "/projects/energy.jpg",
+    thumbnails: ["/projects/energy.jpg", "/projects/energy.jpg", "/projects/energy.jpg", "/projects/energy.jpg"],
     alt: "Green energy company branding",
     year: 2023,
     type: "Corporate"
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     title: "Fashion Forward",
     subtitle: "Lookbook & Campaign",
     tags: ["Fashion", "Photography"],
-    thumbnail: "/projects/fashion.jpg",
+    thumbnails: ["/projects/fashion.jpg", "/projects/fashion.jpg", "/projects/fashion.jpg", "/projects/fashion.jpg"],
     alt: "Fashion campaign photography",
     year: 2024,
     type: "Fashion"
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     title: "City Festival",
     subtitle: "Event Branding & Wayfinding",
     tags: ["Event", "Wayfinding"],
-    thumbnail: "/projects/festival.jpg",
+    thumbnails: ["/projects/festival.jpg", "/projects/festival.jpg", "/projects/festival.jpg", "/projects/festival.jpg"],
     alt: "City festival branding and signage",
     year: 2023,
     type: "Event Design"

@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import { fontFamily } from "tailwindcss/defaultTheme";
 
 export default {
   darkMode: ["class"],
@@ -13,6 +14,11 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["Inter", ...fontFamily.sans],
+        satoshi: ["Satoshi", ...fontFamily.sans],
+        "general-sans": ["General Sans", ...fontFamily.sans],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -52,7 +58,7 @@ export default {
         },
       },
       fontSize: {
-        'hero': 'clamp(4rem, 10vw, 14rem)',
+        'hero': 'clamp(20rem, 9vw, 20rem)',
       },
       boxShadow: {
         'card-sm': 'var(--card-shadow-sm)',

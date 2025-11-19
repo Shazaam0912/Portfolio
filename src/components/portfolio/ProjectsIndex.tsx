@@ -1,3 +1,4 @@
+
 import { motion, AnimatePresence } from "framer-motion";
 import { Project } from "@/types/project";
 import { useState } from "react";
@@ -8,23 +9,25 @@ interface ProjectsIndexProps {
 
 export const ProjectsIndex = ({ projects }: ProjectsIndexProps) => {
   return (
-    <div className="px-6 mb-24">
-      <motion.div layout className="max-w-6xl mx-auto space-y-6">
+    // Increased horizontal padding for better spacing on wider screens
+    <div className="px-12 mb-24 bg-white">
+      {/* Removed max-w-6xl and mx-auto to allow the component to fill the width */}
+      <motion.div layout className="border-t">
         <AnimatePresence mode="popLayout">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{
                 duration: 0.3,
                 delay: index * 0.03,
-                layout: { duration: 0.3 }
+                layout: { duration: 0.3 },
               }}
             >
-              <ProjectIndexItem project={project} index={0} />
+              <ProjectIndexItem project={project} />
             </motion.div>
           ))}
         </AnimatePresence>
@@ -33,64 +36,55 @@ export const ProjectsIndex = ({ projects }: ProjectsIndexProps) => {
   );
 };
 
-const ProjectIndexItem = ({ project, index }: { project: Project; index: number }) => {
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [imageError, setImageError] = useState(false);
+const ProjectIndexItem = ({ project }: { project: Project }) => {
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="group"
+    <a
+      href={`/projects/${project.id}`}
+      className="block relative border-b transition-colors hover:bg-muted/50"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      <a
-        href={`/projects/${project.id}`}
-        className="flex gap-6 items-center bg-card rounded-2xl p-4 hover:shadow-card-hover transition-all duration-300 hover:scale-[1.01]"
-      >
-        {/* Thumbnail */}
-        <div className="relative w-48 h-32 flex-shrink-0 rounded-xl overflow-hidden bg-muted">
-          <img
-            src={imageError ? "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80" : project.thumbnail}
-            alt={project.alt}
-            loading="lazy"
-            onLoad={() => setImageLoaded(true)}
-            onError={() => setImageError(true)}
-            className={`w-full h-full object-cover transition-all duration-700 ${
-              imageLoaded ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        </div>
-
-        {/* Content */}
-        <div className="flex-1 min-w-0">
-          <h3 className="text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+      {/* Adjusted column spans for a more balanced layout */}
+      <div className="grid grid-cols-12 items-center gap-6 py-6">
+        <div className="col-span-5">
+          <h3 className="text-lg font-medium text-foreground">
             {project.title}
           </h3>
+        </div>
+        <div className="col-span-5">
           {project.subtitle && (
-            <p className="text-sm text-muted-foreground mb-3">{project.subtitle}</p>
-          )}
-          {project.tags && (
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2 py-1 bg-accent text-accent-foreground rounded-full"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <p className="text-base text-muted-foreground">{project.subtitle}</p>
           )}
         </div>
+        <div className="col-span-2 text-right">
+          {project.year && (
+            <span className="text-base text-muted-foreground">
+              {project.year}
+            </span>
+          )}
+        </div>
+      </div>
 
-        {/* Metadata */}
-        <div className="flex flex-col items-end gap-2 text-sm text-muted-foreground">
-          {project.year && <span>{project.year}</span>}
-          {project.type && <span className="text-xs">{project.type}</span>}
-        </div>
-      </a>
-    </motion.article>
+      <AnimatePresence>
+        {isHovered && (
+          <motion.div
+            /* Centered the hover image for a better visual effect */
+            className="absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 w-80 h-60 pointer-events-none"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+          >
+            <img
+              src={project.thumbnails[0]}
+              alt={project.alt}
+              className="w-full h-full object-contain"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </a>
   );
 };

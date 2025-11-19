@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   subtitle?: string;
   tags?: string[];
-  thumbnail: string;
+  thumbnails: string[];
   alt: string;
   year?: number;
   type?: string;

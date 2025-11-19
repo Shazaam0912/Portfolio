@@ -10,7 +10,7 @@ export const ProjectsGrid = ({ projects }: ProjectsGridProps) => {
   return (
     <motion.div 
       layout
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6 mb-24"
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[10px] px-6 mb-24 bg-white"
     >
       <AnimatePresence mode="popLayout">
         {projects.map((project, index) => (
@@ -26,7 +26,7 @@ export const ProjectsGrid = ({ projects }: ProjectsGridProps) => {
               layout: { duration: 0.3 }
             }}
           >
-            <ProjectCard project={project} index={0} />
+            <ProjectCard project={project} index={index} />
           </motion.div>
         ))}
       </AnimatePresence>

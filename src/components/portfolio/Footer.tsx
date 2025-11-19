@@ -2,7 +2,7 @@ import { Instagram, Linkedin } from "lucide-react";
 
 export const Footer = () => {
   return (
-    <footer className="py-12 px-6 border-t border-border">
+    <footer className="py-12 px-6 border-t border-border bg-white">
       <div className="flex flex-col md:flex-row items-center justify-center gap-6 text-sm text-muted-foreground">
         {/* Location toggle */}
         <span className="font-medium">From Milan to World</span>
