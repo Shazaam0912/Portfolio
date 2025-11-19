@@ -1,5 +1,5 @@
-import { motion, Variants } from "framer-motion";
-import React from "react";
+import { motion, Variants, useScroll, useTransform } from "framer-motion";
+import React, { useRef } from "react";
 
 type AnimatedTextProps = {
     text: string;
@@ -66,6 +66,14 @@ const AnimatedText = ({ text, el = "p", className, stagger = 0.02, delay = 0 }: 
 };
 
 export const Hero = () => {
+    const sectionRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start start", "end start"],
+    });
+    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+
+
     const sectionVariants: Variants = {
         hidden: { opacity: 0 },
         visible: {
@@ -93,6 +101,7 @@ export const Hero = () => {
 
     return (
         <motion.section
+            ref={sectionRef}
             className="w-full text-black bg-white p-6 sm:p-8 font-satoshi text-sm"
             variants={sectionVariants}
             initial="hidden"
@@ -117,7 +126,7 @@ export const Hero = () => {
                 </div>
             </motion.header>
 
-            <div className="mt-16 sm:mt-20">
+            <motion.div style={{ y }} className="mt-16 sm:mt-20">
                 <div className="w-full max-w-5xl text-5xl md:text-6xl font-general-sans !leading-snug">
                     <div className="grid grid-cols-2">
                         <div></div>
@@ -143,7 +152,7 @@ from emerging ideas "
                         delay={2.0} // Emphasize line-by-line animation
                     />
                 </div>
-            </div>
+            </motion.div>
         </motion.section>
     );
 };
